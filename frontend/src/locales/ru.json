@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Nasty Makeup"
+  },
+  "brand": {
+    "name": "NASTY MAKEUP",
+    "title": "Красота начинается здесь",
+    "subtitle": "Личный кабинет для работы с вашим пространством."
+  },
+  "login": {
+    "eyebrow": "Личный кабинет",
+    "title": "С возвращением",
+    "lead": "Введите данные тестового пользователя.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name{'@'}example.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "Введите пароль",
+    "submit": "Войти",
+    "submitting": "Входим…"
+  },
+  "app": {
+    "logout": "Выйти",
+    "loggingOut": "Выходим…"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Неверный email или пароль",
+    "UNAUTHORIZED": "Сессия завершена. Войдите снова.",
+    "DATABASE_UNAVAILABLE": "Сервис временно недоступен",
+    "SERVICE_UNAVAILABLE": "Сервис временно недоступен",
+    "RATE_LIMITED": "Слишком много попыток. Попробуйте позже.",
+    "VALIDATION_ERROR": "Проверьте корректность введённых данных",
+    "UNKNOWN": "Не удалось выполнить запрос"
+  }
+}

@@ -1,0 +1,2 @@
+"""Nasty Makeup backend package."""
+

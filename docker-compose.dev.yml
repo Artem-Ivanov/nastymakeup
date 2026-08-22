@@ -1,0 +1,61 @@
+name: nastymakeup-dev
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nastymakeup}
+      POSTGRES_USER: ${POSTGRES_USER:-nastymakeup}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-development-only-password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-dev-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-nastymakeup}:${POSTGRES_PASSWORD:-development-only-password}@db:5432/${POSTGRES_DB:-nastymakeup}
+      JWT_SECRET: development-only-secret-at-least-32-characters
+      JWT_TTL_MINUTES: 30
+      COOKIE_SECURE: "false"
+      TEST_USER_EMAIL: ${TEST_USER_EMAIL:-test@example.com}
+      TEST_USER_PASSWORD: ${TEST_USER_PASSWORD:-development-password}
+    command:
+      [
+        "sh",
+        "-c",
+        "alembic upgrade head && python -m app.commands.seed_user && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+      ]
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/alembic:/app/alembic
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      target: development
+    environment:
+      VITE_PROXY_TARGET: http://backend:8000
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/index.html:/app/index.html:ro
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres-dev-data:
+
